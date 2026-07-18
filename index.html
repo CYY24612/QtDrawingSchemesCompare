@@ -31,12 +31,12 @@
             --accent-patina:     #5a9e96;
             --accent-patina-dim: rgba(90, 158, 150, 0.18);
 
-            /* Text */
-            --text-primary:  #e6e4e0;
-            --text-body:     #d4d1cc;
-            --text-muted:    #9a9690;
-            --text-faint:    #706c66;
-            --text-disabled: #524e4a;
+            /* Text colors — separate namespace from type scale to avoid cascade conflicts */
+            --color-primary:  #fafafa;
+            --color-body:     #f0f0f0;
+            --color-muted:    #d4d4d4;
+            --color-faint:    #b8b8b8;
+            --color-disabled: #999999;
 
             /* Rules */
             --rule:      rgba(255, 255, 255, 0.08);
@@ -96,7 +96,7 @@
             font-size: var(--text-body);
             font-weight: 400;
             line-height: 1.7;
-            color: var(--text-body);
+            color: var(--color-body);
             background: var(--surface-ground);
             min-height: 100vh;
             overflow-x: hidden;
@@ -133,7 +133,7 @@
             padding: 0.2em 0.5em;
             border-radius: var(--radius-sm);
             background: var(--surface-inline);
-            color: var(--text-primary);
+            color: var(--color-primary);
         }
 
         ::selection {
@@ -187,12 +187,12 @@
             font-weight: 300;
             line-height: 1.06;
             letter-spacing: -0.005em;
-            color: var(--text-primary);
+            color: var(--color-primary);
         }
 
         .section-sub {
             margin-top: var(--sp-sm);
-            color: var(--text-muted);
+            color: var(--color-muted);
             font-size: var(--text-small);
             max-width: 60ch;
             margin-left: auto;
@@ -265,12 +265,12 @@
 
         .site-nav-link {
             font-size: var(--text-small);
-            color: var(--text-muted);
+            color: var(--color-muted);
             text-decoration: none;
             transition: color 180ms var(--ease);
         }
         .site-nav-link:hover {
-            color: var(--text-primary);
+            color: var(--color-primary);
         }
 
         .site-nav-gh {
@@ -282,7 +282,7 @@
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: 999px;
             font-size: var(--text-small);
-            color: var(--text-muted);
+            color: var(--color-muted);
             text-decoration: none;
             background: rgba(255, 255, 255, 0.04);
             transition: border-color 180ms var(--ease), color 180ms var(--ease), background 180ms var(--ease);
@@ -382,7 +382,7 @@
             font-weight: 100;
             line-height: 1.02;
             letter-spacing: -0.01em;
-            color: var(--text-primary);
+            color: var(--color-primary);
             margin-bottom: var(--sp-md);
         }
 
@@ -393,7 +393,7 @@
 
         .hero-body {
             font-size: var(--text-body);
-            color: var(--text-muted);
+            color: var(--color-muted);
             line-height: 1.7;
             max-width: 46ch;
             margin-bottom: var(--sp-lg);
@@ -486,7 +486,7 @@
 
         .hero-canvas-half {
             position: relative;
-            aspect-ratio: 4/3;
+            min-height: 260px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -620,7 +620,7 @@
 
         .engine-card-title {
             flex: 1;
-            color: var(--text-muted);
+            color: var(--color-muted);
         }
 
         .engine-card-badge {
@@ -645,7 +645,7 @@
             padding: 18px;
             overflow-x: auto;
             background: var(--surface-deep);
-            color: var(--text-body);
+            color: var(--color-body);
             font-family: var(--font-mono);
             font-size: 0.82rem;
             line-height: 1.6;
@@ -654,7 +654,7 @@
 
         .engine-card-body pre .kw  { color: #c8a24a; }
         .engine-card-body pre .ty  { color: #5a9e96; }
-        .engine-card-body pre .cm  { color: #706c66; font-style: italic; }
+        .engine-card-body pre .cm  { color: #aaaaaa; font-style: italic; }
         .engine-card-body pre .str { color: #a8c080; }
         .engine-card-body pre .fn  { color: #d4b86a; }
 
@@ -686,7 +686,7 @@
             color: var(--accent-patina);
         }
         .engine-stat-unit {
-            color: var(--text-muted);
+            color: var(--color-muted);
         }
 
         @media (max-width: 840px) {
@@ -734,12 +734,12 @@
             font-size: var(--text-title);
             font-weight: 500;
             line-height: 1.35;
-            color: var(--text-primary);
+            color: var(--color-primary);
             margin-bottom: var(--sp-xs);
         }
 
         .feature-desc {
-            color: var(--text-muted);
+            color: var(--color-muted);
             font-size: var(--text-small);
             line-height: 1.65;
         }
@@ -769,7 +769,7 @@
             font-size: var(--text-caption);
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--text-faint);
+            color: var(--color-faint);
             background: var(--surface-raised);
             border-bottom: 1px solid var(--rule);
         }
@@ -778,7 +778,7 @@
             padding: 14px 20px;
             border-bottom: 1px solid var(--rule);
             font-size: var(--text-small);
-            color: var(--text-body);
+            color: var(--color-body);
         }
 
         .tests-table tbody td:first-child {
@@ -799,7 +799,7 @@
             background: var(--surface-raised);
         }
         .tests-table tbody tr:nth-child(even) {
-            background: rgba(255,255,255,0.015);
+            background: rgba(255,255,255,0.02);
         }
         .tests-table tbody tr:nth-child(even):hover {
             background: var(--surface-raised);
@@ -834,7 +834,7 @@
             border-bottom: 1px solid var(--rule);
             font-family: var(--font-mono);
             font-size: var(--text-mono);
-            color: var(--text-faint);
+            color: var(--color-faint);
             letter-spacing: 0.08em;
         }
 
@@ -850,7 +850,7 @@
 
         .build-card-body pre {
             margin: 0;
-            color: var(--text-body);
+            color: var(--color-body);
             font-family: var(--font-mono);
             font-size: 0.84rem;
             line-height: 1.7;
@@ -877,7 +877,7 @@
             align-items: flex-start;
             gap: var(--sp-md);
             padding: var(--sp-sm) 0;
-            color: var(--text-muted);
+            color: var(--color-muted);
             font-size: var(--text-small);
         }
 
@@ -958,7 +958,7 @@
         }
 
         .site-footer-links a {
-            color: var(--text-muted);
+            color: var(--color-muted);
             font-size: var(--text-small);
             transition: color 180ms var(--ease);
         }
@@ -967,11 +967,11 @@
         }
 
         .site-footer-credit {
-            color: var(--text-faint);
+            color: var(--color-faint);
             font-size: var(--text-caption);
         }
         .site-footer-credit a {
-            color: var(--text-muted);
+            color: var(--color-muted);
         }
         .site-footer-credit a:hover {
             color: var(--accent-gold);
@@ -1323,7 +1323,7 @@
                 <li>点击 <strong>Stop</strong> 冻结画面，对比视觉输出效果</li>
             </ol>
 
-            <p style="margin-top: var(--sp-md); color: var(--text-faint); font-size: var(--text-small); text-align: center;">
+            <p style="margin-top: var(--sp-md); color: var(--color-faint); font-size: var(--text-small); text-align: center;">
                 Windows MSVC 项目自动添加 <code>/utf-8</code> 编译选项以支持 Unicode 源文件。
             </p>
         </div>
