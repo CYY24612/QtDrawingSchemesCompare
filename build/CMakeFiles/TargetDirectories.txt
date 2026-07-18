@@ -1,3 +1,0 @@
-E:/CYY/Demo/QtDrawingSchemesCompare/build/CMakeFiles/QtDrawingSchemesCompare.dir
-E:/CYY/Demo/QtDrawingSchemesCompare/build/CMakeFiles/ALL_BUILD.dir
-E:/CYY/Demo/QtDrawingSchemesCompare/build/CMakeFiles/ZERO_CHECK.dir
