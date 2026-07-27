@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- Dark ground -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#1c1a18"/>
+      <stop offset="100%" stop-color="#0a0a08"/>
+    </linearGradient>
+
+    <!-- Gold — CPU side -->
+    <linearGradient id="cpuGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#e0b85a"/>
+      <stop offset="100%" stop-color="#c8a24a"/>
+    </linearGradient>
+
+    <!-- Patina — GPU side -->
+    <linearGradient id="gpuGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#6ab0a6"/>
+      <stop offset="100%" stop-color="#5a9e96"/>
+    </linearGradient>
+
+    <!-- GPU glow -->
+    <radialGradient id="gpuGlow" cx="0.75" cy="0.75" r="0.45">
+      <stop offset="0%"   stop-color="#5a9e96" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#5a9e96" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- CPU gradient overlay -->
+    <linearGradient id="cpuOverlay" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#c8a24a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#c8a24a" stop-opacity="0.12"/>
+    </linearGradient>
+
+    <!-- Clip: top-left triangle (CPU side) -->
+    <clipPath id="clipCpu">
+      <polygon points="0,0 512,0 0,512"/>
+    </clipPath>
+
+    <!-- Clip: bottom-right triangle (GPU side) -->
+    <clipPath id="clipGpu">
+      <polygon points="512,0 512,512 0,512"/>
+    </clipPath>
+  </defs>
+
+  <!-- === Background === -->
+  <rect width="512" height="512" rx="72" fill="url(#bgGrad)"/>
+
+  <!-- === CPU half — gold diagonal === -->
+  <g clip-path="url(#clipCpu)">
+    <!-- Gold triangle -->
+    <polygon points="0,0 512,0 0,512" fill="url(#cpuGrad)"/>
+    <!-- Subtle overlay texture -->
+    <polygon points="0,0 512,0 0,512" fill="url(#cpuOverlay)"/>
+
+    <!-- Pixel grid — 2×2 dots suggesting raster -->
+    <circle cx="128" cy="128" r="10" fill="#12100e" opacity="0.30"/>
+    <circle cx="160" cy="128" r="10" fill="#12100e" opacity="0.30"/>
+    <circle cx="128" cy="160" r="10" fill="#12100e" opacity="0.30"/>
+    <circle cx="160" cy="160" r="10" fill="#12100e" opacity="0.30"/>
+
+    <!-- "C" letter hint -->
+    <text x="80" y="240" font-family="'Alumni Sans','Albert Sans',Arial,sans-serif"
+          font-size="140" font-weight="300" fill="#12100e" opacity="0.13">C</text>
+  </g>
+
+  <!-- === GPU half — patina diagonal === -->
+  <g clip-path="url(#clipGpu)">
+    <!-- Patina triangle -->
+    <polygon points="512,0 512,512 0,512" fill="url(#gpuGrad)"/>
+    <!-- Glow -->
+    <rect x="0" y="0" width="512" height="512" fill="url(#gpuGlow)"/>
+
+    <!-- Sweeping wave/arc suggesting GPU pipeline -->
+    <path d="M340 380 Q400 300 460 340" fill="none" stroke="#12100e"
+          stroke-width="6" stroke-linecap="round" opacity="0.22"/>
+    <path d="M360 420 Q420 340 480 380" fill="none" stroke="#12100e"
+          stroke-width="6" stroke-linecap="round" opacity="0.15"/>
+
+    <!-- "G" letter hint -->
+    <text x="300" y="460" font-family="'Alumni Sans','Albert Sans',Arial,sans-serif"
+          font-size="140" font-weight="300" fill="#12100e" opacity="0.13">G</text>
+  </g>
+
+  <!-- === Diagonal divider line === -->
+  <line x1="0" y1="512" x2="512" y2="0" stroke="#12100e" stroke-width="5" opacity="0.50"/>
+
+  <!-- === Center accent — small diamond at intersection === -->
+  <rect x="249" y="249" width="14" height="14" rx="2"
+        transform="rotate(45 256 256)" fill="#fafafa" opacity="0.85"/>
+</svg>
